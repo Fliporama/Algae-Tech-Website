@@ -216,6 +216,82 @@ h2 { font-size: clamp(2.1rem, 5vw, 4.5rem); line-height: 1.05; letter-spacing: -
 .sensor-body h3 { font-size: 1.25rem; letter-spacing: -.025em; }
 .sensor-body a { font-size: .91rem; text-decoration: underline; text-underline-offset: .25em; }
 
+.applications { padding-block: clamp(2.75rem, 6vw, 5rem); }
+.application-panels { display: flex; gap: .75rem; margin-top: clamp(1.25rem, 3vw, 2rem); }
+.application-panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: clamp(23rem, 39vw, 33rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: #0b2026;
+  transition: flex-grow 300ms ease;
+}
+.application-panel[open] { flex-grow: 4; border-color: #577465; }
+.application-toggle {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .7rem;
+  padding: 1.15rem;
+  list-style: none;
+  cursor: pointer;
+}
+.application-toggle:focus-visible { outline-offset: -4px; }
+.application-toggle::-webkit-details-marker { display: none; }
+.application-toggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #071713 0%, #0717139e 28%, #07171312 70%);
+}
+.application-photo { position: absolute; inset: 0; background: var(--application-image) center / cover no-repeat; }
+/* Remove is-placeholder when replacing a sprite crop with an application photo. */
+.application-photo.is-placeholder {
+  inset-inline: 50% auto;
+  width: clamp(12rem, 26vw, 22rem);
+  translate: -50% 0;
+  background-size: 300% auto;
+  background-position: var(--application-crop) center;
+}
+.application-panel[open] .application-photo.is-placeholder {
+  inset-inline: auto 0;
+  width: min(100%, 27rem);
+  translate: none;
+  mask-image: linear-gradient(90deg, transparent, #000 25%);
+}
+.application-label, .application-indicator { z-index: 1; }
+.application-label { font-weight: 680; font-size: clamp(1.05rem, 2vw, 1.5rem); line-height: 1.14; }
+.application-panel:not([open]) .application-label { writing-mode: vertical-rl; rotate: 180deg; }
+.application-indicator {
+  display: grid;
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid #aec3bb80;
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+.application-indicator::before { content: "+"; }
+.application-panel[open] .application-indicator::before { content: "−"; }
+.application-panel[open] .application-toggle { flex-direction: row; align-items: flex-end; justify-content: space-between; padding-bottom: 6.5rem; }
+.application-panel[open] .application-label { font-size: clamp(1.45rem, 3.5vw, 2.65rem); letter-spacing: -.045em; }
+.application-description {
+  position: absolute;
+  inset: auto 1.15rem 1.15rem;
+  max-width: 27rem;
+  min-height: 3.1em;
+  color: var(--text);
+  pointer-events: none;
+}
+
 .inner-page { padding-block: clamp(4rem, 10vw, 8rem); }
 .inner-page h1 { font-size: clamp(3rem, 8vw, 6rem); }
 .inner-page p { margin-top: 1.25rem; max-width: 37rem; font-size: 1.15rem; }
@@ -283,4 +359,18 @@ textarea { min-height: 8rem; resize: vertical; }
   :root { --header-height: 6rem; }
   .header-inner { flex-direction: column; align-items: stretch; justify-content: center; }
   .navigation { justify-content: space-between; }
+}
+
+@media (max-width: 40rem) {
+  .application-panels { flex-direction: column; gap: .55rem; }
+  .application-panel { min-height: 4.25rem; }
+  .application-panel[open] { min-height: 19rem; }
+  .application-panel:not([open]) .application-toggle { flex-direction: row; justify-content: space-between; }
+  .application-panel:not([open]) .application-label { writing-mode: horizontal-tb; rotate: none; }
+  .application-panel:not([open]) .application-photo.is-placeholder { inset-inline: auto 0; translate: none; }
+  .application-panel[open] .application-photo.is-placeholder { width: min(100%, 14rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .application-panel { transition: none; }
 }

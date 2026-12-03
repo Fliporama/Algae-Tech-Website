@@ -43,6 +43,16 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+document.querySelectorAll('.application-panel').forEach((panel) => {
+  panel.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') panel.open = true;
+  });
+
+  panel.querySelector('summary').addEventListener('click', (event) => {
+    if (event.pointerType === 'mouse') event.preventDefault();
+  });
+});
+
 if (!document.getElementById('home-view').hidden) {
   const showcase = document.getElementById('sensors');
   const stage = showcase.querySelector('.showcase-stage');
