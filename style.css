@@ -49,19 +49,25 @@ p { color: var(--muted); }
   border-bottom: 1px solid var(--line);
   background: #0a1918;
 }
-.header-inner, .navigation, .brand, .hero-actions, .form-actions {
+.header-inner, .navigation, .hero-actions, .form-actions {
   display: flex;
   align-items: center;
 }
 .header-inner { height: 100%; justify-content: space-between; gap: .75rem; }
-.brand { width: fit-content; gap: .65rem; font-size: 1.25rem; font-weight: 700; letter-spacing: -.035em; }
-.brand-mark {
-  flex: 0 0 auto;
-  width: 1.15em;
-  height: 1.15em;
-  border: .16em solid var(--accent);
-  border-radius: 70% 28% 70% 50%;
-  transform: rotate(-19deg);
+.brand {
+  display: block;
+  width: 9rem;
+  aspect-ratio: 2.5;
+  overflow: hidden;
+}
+.brand img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.65);
+  /* Lighten the wordmark while keeping the teal accents. */
+  filter: invert(1) hue-rotate(180deg) contrast(.65) brightness(1.65);
 }
 .navigation { gap: clamp(.8rem, 3vw, 2.5rem); font-size: .94rem; font-weight: 600; }
 .navigation a:not(.button)[aria-current] { color: var(--accent); }
@@ -147,17 +153,35 @@ h2 { font-size: clamp(2.1rem, 5vw, 4.5rem); line-height: 1.05; letter-spacing: -
   position: sticky;
   top: var(--header-height);
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   gap: clamp(.75rem, 2.5svh, 1.5rem);
-  min-height: calc(100svh - var(--header-height));
+  height: calc(100svh - var(--header-height));
   padding-block: clamp(1rem, 3.5svh, 2.25rem);
 }
 .is-pinned .section-heading { display: grid; grid-template-columns: 1fr auto; gap: .75rem; align-items: start; margin-bottom: 0; }
 .is-pinned .showcase-counter { display: flex; align-items: baseline; gap: .32rem; margin-top: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .showcase-counter strong { color: var(--text); font-size: clamp(1.8rem, 5vw, 3.25rem); line-height: 1; }
-.is-pinned .sensor-grid { grid-template-columns: 1fr; width: min(100%, 24rem, 35svh); place-self: center; }
+.is-pinned .sensor-grid {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: min(100%, 60rem);
+  justify-self: center;
+}
+.is-pinned .sensor-card.is-active { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; }
 .is-pinned .sensor-card:not(.is-active) { display: none; }
-.is-pinned .sensor-body { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: .65rem .45rem; text-align: center; }
+.is-pinned .sensor-visual {
+  aspect-ratio: auto;
+  container-type: size;
+  transform: scale(calc(.96 + .04 * var(--product-opacity, 1)));
+}
+.is-pinned .sensor-outline {
+  font-size: clamp(2rem, min(22cqi, 25svh), 12.5rem);
+  transform: translateX(var(--outline-x, 0%));
+}
+.is-pinned .sensor-image { width: min(100%, 150cqb); height: min(100%, 160cqi); margin: auto; }
+.is-pinned .sensor-body { padding: .3rem .5rem .65rem; }
+.is-pinned .sensor-body h3 { font-size: clamp(2rem, 4.8vw, 3.5rem); }
+.is-pinned .sensor-visual, .is-pinned .sensor-body, .is-pinned .sensor-use-case { opacity: var(--product-opacity, 1); }
+.is-pinned .sensor-body:focus-within { opacity: 1; }
 .is-pinned .showcase-tabs {
   --tab-gap: clamp(.3rem, 1vw, .8rem);
   position: relative;
@@ -186,7 +210,9 @@ h2 { font-size: clamp(2.1rem, 5vw, 4.5rem); line-height: 1.05; letter-spacing: -
   border: 1px solid var(--line);
   border-radius: .4rem;
   font-weight: 700;
+  letter-spacing: .06em;
   text-align: center;
+  text-transform: uppercase;
 }
 .showcase-tabs a[aria-current] { border-color: transparent; color: var(--accent-ink); }
 .is-pinned .showcase-steps {
@@ -200,21 +226,75 @@ h2 { font-size: clamp(2.1rem, 5vw, 4.5rem); line-height: 1.05; letter-spacing: -
 }
 .showcase-steps span { display: block; height: 1px; }
 .sensor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.sensor-card { overflow: hidden; border: 1px solid var(--line); border-radius: .55rem; background: var(--panel); }
-.sensor-card:target { border-color: var(--accent); }
-.sensor-image {
+.sensor-card:target h3 { color: var(--accent); }
+.sensor-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
   aspect-ratio: 4 / 5;
-  background-color: #0b1d24;
-  background-image: url("assets/sensor-concepts.png");
-  background-repeat: no-repeat;
-  background-size: 300% auto;
+  overflow: hidden;
+  background: radial-gradient(ellipse closest-side, #153e38, #153e3866 54%, transparent 100%);
 }
-.sensor-image-one { background-position: left 54%; }
-.sensor-image-two { background-position: center 54%; }
-.sensor-image-three { background-position: right 54%; }
-.sensor-body { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .35rem .85rem; padding: 1rem 1.15rem; }
-.sensor-body h3 { font-size: 1.25rem; letter-spacing: -.025em; }
-.sensor-body a { font-size: .91rem; text-decoration: underline; text-underline-offset: .25em; }
+.sensor-outline {
+  color: transparent;
+  -webkit-text-stroke: clamp(1px, .2cqi, 2px) #61988b;
+  font-size: clamp(2rem, 22cqi, 12.5rem);
+  font-weight: 700;
+  line-height: .9;
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.sensor-image {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.28;
+}
+.sensor-body { display: grid; justify-items: center; gap: .3rem; padding: 1rem 1.15rem; text-align: center; }
+.sensor-body h3 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1; letter-spacing: -.06em; }
+.sensor-body a { margin-top: .3rem; font-size: .91rem; text-decoration: underline; text-underline-offset: .25em; }
+.sensor-use-case {
+  max-width: 36ch;
+  margin-inline: auto;
+  padding: 0 .5rem .55rem;
+  font: italic clamp(1.1rem, min(1.7vw, 3.4svh), 1.625rem) / 1.35 Georgia, serif;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (min-width: 64rem) {
+  .is-pinned .sensor-grid { width: 100%; }
+  .is-pinned .sensor-card.is-active {
+    --sensor-note-width: clamp(12rem, 19vw, 17.5rem);
+    grid-template:
+      "use-case visual ." minmax(0, 1fr)
+      ". details ." auto
+      / var(--sensor-note-width) minmax(0, 1fr) var(--sensor-note-width);
+    column-gap: clamp(1rem, 2vw, 2rem);
+  }
+  .is-pinned .sensor-visual { grid-area: visual; }
+  .is-pinned .sensor-body { grid-area: details; }
+  .is-pinned .sensor-use-case {
+    grid-area: use-case;
+    align-self: center;
+    margin: 0;
+    padding: 0;
+    text-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-pinned .sensor-card.is-active .sensor-image { animation: sensor-enter 350ms ease-out; }
+
+  @keyframes sensor-enter {
+    from { transform: translateY(min(16px, 2.5cqb)) rotate(-2deg); }
+  }
+}
 
 .applications { padding-block: clamp(2.75rem, 6vw, 5rem); }
 .application-panels { display: flex; gap: .75rem; margin-top: clamp(1.25rem, 3vw, 2rem); }
@@ -250,20 +330,19 @@ h2 { font-size: clamp(2.1rem, 5vw, 4.5rem); line-height: 1.05; letter-spacing: -
   inset: 0;
   background: linear-gradient(0deg, #071713 0%, #0717139e 28%, #07171312 70%);
 }
-.application-photo { position: absolute; inset: 0; background: var(--application-image) center / cover no-repeat; }
-/* Remove is-placeholder when replacing a sprite crop with an application photo. */
-.application-photo.is-placeholder {
+.application-photo {
+  position: absolute;
+  inset-block-start: 0;
   inset-inline: 50% auto;
   width: clamp(12rem, 26vw, 22rem);
+  height: 100%;
   translate: -50% 0;
-  background-size: 300% auto;
-  background-position: var(--application-crop) center;
+  object-fit: cover;
 }
-.application-panel[open] .application-photo.is-placeholder {
+.application-panel[open] .application-photo {
   inset-inline: auto 0;
   width: min(100%, 27rem);
   translate: none;
-  mask-image: linear-gradient(90deg, transparent, #000 25%);
 }
 .application-label, .application-indicator { z-index: 1; }
 .application-label { font-weight: 680; font-size: clamp(1.05rem, 2vw, 1.5rem); line-height: 1.14; }
@@ -318,11 +397,12 @@ textarea { min-height: 8rem; resize: vertical; }
 .form-actions { flex-wrap: wrap; gap: .65rem 1rem; margin-top: 1rem; }
 .form-actions p, .form-status { font-size: .9rem; }
 .form-status:not(:empty) { margin-top: .75rem; color: var(--accent); }
-.footer-info { display: grid; grid-template-columns: 1.55fr 1fr .7fr; gap: 1.6rem 2.5rem; border-top: 1px solid var(--line); padding-block: 2.5rem 3rem; }
+.footer-info { display: grid; grid-template-columns: 1.55fr .7fr 1fr; gap: 1.6rem 2.5rem; border-top: 1px solid var(--line); padding-block: 2.5rem 1.5rem; }
 .footer-info h2 { margin-bottom: .45rem; font-size: 1rem; letter-spacing: 0; }
 .footer-company p { max-width: 19rem; margin-top: .55rem; }
 .footer-info nav a { display: block; width: fit-content; }
 .footer-info > div > a:not(.brand), .footer-info nav a { margin-top: .35rem; }
+.footer-copyright { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 1rem; font-size: .9rem; }
 
 @media (max-width: 50rem) {
   .hero { background-position: center, 70% center; }
@@ -334,7 +414,7 @@ textarea { min-height: 8rem; resize: vertical; }
 @media (max-width: 36rem) {
   :root { --header-height: 4rem; }
   .header-inner { gap: .45rem; }
-  .brand { gap: .35rem; font-size: 1.05rem; }
+  .site-header .brand { width: 7rem; }
   .navigation { gap: clamp(.45rem, 2.5vw, .8rem); font-size: .82rem; }
   .button-small { gap: .25em; padding-inline: .45rem; min-height: 2.75rem; }
   .button-small span { display: none; }
@@ -367,8 +447,8 @@ textarea { min-height: 8rem; resize: vertical; }
   .application-panel[open] { min-height: 19rem; }
   .application-panel:not([open]) .application-toggle { flex-direction: row; justify-content: space-between; }
   .application-panel:not([open]) .application-label { writing-mode: horizontal-tb; rotate: none; }
-  .application-panel:not([open]) .application-photo.is-placeholder { inset-inline: auto 0; translate: none; }
-  .application-panel[open] .application-photo.is-placeholder { width: min(100%, 14rem); }
+  .application-panel:not([open]) .application-photo { inset-inline: auto 0; translate: none; }
+  .application-panel[open] .application-photo { width: min(100%, 14rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {

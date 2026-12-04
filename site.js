@@ -66,9 +66,26 @@ if (!document.getElementById('home-view').hidden) {
 
   function updateShowcase() {
     if (!motion.matches) return;
+    const travel = steps.offsetHeight;
+    if (!travel) return;
+
     const distance = stage.getBoundingClientRect().top - showcase.getBoundingClientRect().top;
-    const progress = Math.max(0, distance) / steps.offsetHeight;
-    const nextIndex = Math.min(links.length - 1, Math.floor(progress * links.length));
+    const productPosition = Math.min(links.length, Math.max(0, distance) * links.length / travel);
+    const nextIndex = Math.min(links.length - 1, Math.floor(productPosition));
+    const productProgress = productPosition - nextIndex;
+    const fadeWindow = 0.2;
+    const fadeInEnd = nextIndex === 0 ? 0 : fadeWindow;
+    const fadeOutStart = nextIndex === links.length - 1 ? 1 : 1 - fadeWindow;
+    const fadeIn = fadeInEnd === 0 ? 1 : productProgress / fadeWindow;
+    const fadeOut = fadeOutStart === 1 ? 1 : (1 - productProgress) / fadeWindow;
+    const productOpacity = Math.min(1, fadeIn, fadeOut);
+    showcase.style.setProperty('--product-opacity', productOpacity.toFixed(3));
+
+    const slidePosition = Math.min(fadeOutStart, Math.max(fadeInEnd, productProgress));
+    const slideProgress = (slidePosition - fadeInEnd) / (fadeOutStart - fadeInEnd);
+    const outlineOffset = (slideProgress - 0.5) * 36;
+    showcase.style.setProperty('--outline-x', `${outlineOffset.toFixed(2)}%`);
+
     if (activeIndex === nextIndex) return;
 
     cards[activeIndex].classList.remove('is-active');

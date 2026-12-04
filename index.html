@@ -13,17 +13,16 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="index.html" aria-label="Algae Tech Limited home">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>Algae Tech</span>
+      <a class="brand" href="index.html">
+        <img src="assets/Logo.png" alt="Algae Tech Limited home" width="1600" height="1600">
       </a>
       <nav class="navigation" aria-label="Main navigation">
         <details class="products-menu">
           <summary>Products</summary>
           <ul class="product-links">
-            <li><a href="index.html#sensor-01">Bacterial incubation</a></li>
-            <li><a href="index.html#sensor-02">Algae culture</a></li>
-            <li><a href="index.html#sensor-03">Water quality</a></li>
+            <li><a href="index.html#sensor-01">Pulse</a></li>
+            <li><a href="index.html#sensor-02">Bloom</a></li>
+            <li><a href="index.html#sensor-03">Current</a></li>
           </ul>
         </details>
         <a href="index.html?view=about">About</a>
@@ -51,37 +50,52 @@
           <div class="section-heading">
             <div>
               <h2 id="sensors-title">Explore our sensors.</h2>
-              <p>Concept imagery. Model names and specifications are pending.</p>
+              <p>Concept imagery and draft model names.</p>
             </div>
             <p class="showcase-counter"><strong>1</strong><span> / 3</span></p>
           </div>
           <div class="sensor-grid">
             <article class="sensor-card is-active" id="sensor-01" tabindex="-1">
-              <div class="sensor-image sensor-image-one" aria-hidden="true"></div>
-              <div class="sensor-body">
-                <h3>Bacterial incubation</h3>
-                <a href="index.html?view=contact&amp;intent=quote&amp;sensor=01" aria-label="Request a quote for bacterial incubation">Request a quote <span aria-hidden="true">↗</span></a>
+              <div class="sensor-visual">
+                <span class="sensor-outline" aria-hidden="true">Pulse</span>
+                <img class="sensor-image" src="assets/S1.png" alt="" width="1536" height="1024">
               </div>
+              <div class="sensor-body">
+                <h3>Pulse</h3>
+                <p>Bacterial incubation sensor</p>
+                <a href="index.html?view=contact&amp;intent=quote&amp;sensor=01" aria-label="Request a quote for Pulse">Request a quote <span aria-hidden="true">↗</span></a>
+              </div>
+              <p class="sensor-use-case">Compare conditions across incubation runs.</p>
             </article>
             <article class="sensor-card" id="sensor-02" tabindex="-1">
-              <div class="sensor-image sensor-image-two" aria-hidden="true"></div>
-              <div class="sensor-body">
-                <h3>Algae culture</h3>
-                <a href="index.html?view=contact&amp;intent=quote&amp;sensor=02" aria-label="Request a quote for algae culture">Request a quote <span aria-hidden="true">↗</span></a>
+              <div class="sensor-visual">
+                <span class="sensor-outline" aria-hidden="true">Bloom</span>
+                <img class="sensor-image" src="assets/S2.png" alt="" width="1536" height="1024">
               </div>
+              <div class="sensor-body">
+                <h3>Bloom</h3>
+                <p>Algae culture sensor</p>
+                <a href="index.html?view=contact&amp;intent=quote&amp;sensor=02" aria-label="Request a quote for Bloom">Request a quote <span aria-hidden="true">↗</span></a>
+              </div>
+              <p class="sensor-use-case">Follow changes as an algae culture grows.</p>
             </article>
             <article class="sensor-card" id="sensor-03" tabindex="-1">
-              <div class="sensor-image sensor-image-three" aria-hidden="true"></div>
-              <div class="sensor-body">
-                <h3>Water quality</h3>
-                <a href="index.html?view=contact&amp;intent=quote&amp;sensor=03" aria-label="Request a quote for water quality">Request a quote <span aria-hidden="true">↗</span></a>
+              <div class="sensor-visual">
+                <span class="sensor-outline" aria-hidden="true">Current</span>
+                <img class="sensor-image" src="assets/S3.png" alt="" width="1536" height="1024">
               </div>
+              <div class="sensor-body">
+                <h3>Current</h3>
+                <p>Water quality sensor</p>
+                <a href="index.html?view=contact&amp;intent=quote&amp;sensor=03" aria-label="Request a quote for Current">Request a quote <span aria-hidden="true">↗</span></a>
+              </div>
+              <p class="sensor-use-case">Compare water quality readings over time.</p>
             </article>
           </div>
           <nav class="showcase-tabs" aria-label="Featured sensors">
-            <a href="#sensor-01" aria-current="true">Bacterial incubation</a>
-            <a href="#sensor-02">Algae culture</a>
-            <a href="#sensor-03">Water quality</a>
+            <a href="#sensor-01" aria-current="true">Pulse</a>
+            <a href="#sensor-02">Bloom</a>
+            <a href="#sensor-03">Current</a>
           </nav>
         </div>
         <div class="showcase-steps" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -92,7 +106,7 @@
         <div class="application-panels">
           <details class="application-panel" name="applications" open>
             <summary class="application-toggle">
-              <span class="application-photo is-placeholder" style="--application-image: url('assets/sensor-concepts.png'); --application-crop: left" aria-hidden="true"></span>
+              <img class="application-photo" src="assets/S1.png" alt="" width="1536" height="1024">
               <span class="application-label">Bacterial incubation</span>
               <span class="application-indicator" aria-hidden="true"></span>
             </summary>
@@ -100,7 +114,7 @@
           </details>
           <details class="application-panel" name="applications">
             <summary class="application-toggle">
-              <span class="application-photo is-placeholder" style="--application-image: url('assets/sensor-concepts.png'); --application-crop: center" aria-hidden="true"></span>
+              <img class="application-photo" src="assets/S2.png" alt="" width="1536" height="1024">
               <span class="application-label">Algae culture</span>
               <span class="application-indicator" aria-hidden="true"></span>
             </summary>
@@ -108,7 +122,7 @@
           </details>
           <details class="application-panel" name="applications">
             <summary class="application-toggle">
-              <span class="application-photo is-placeholder" style="--application-image: url('assets/sensor-concepts.png'); --application-crop: right" aria-hidden="true"></span>
+              <img class="application-photo" src="assets/S3.png" alt="" width="1536" height="1024">
               <span class="application-label">Water quality</span>
               <span class="application-indicator" aria-hidden="true"></span>
             </summary>
@@ -165,23 +179,22 @@
     <div class="wrap footer-info">
       <div class="footer-company">
         <a class="brand" href="index.html">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span>Algae Tech Limited</span>
+          <img src="assets/Logo.png" alt="Algae Tech Limited home" width="1600" height="1600">
         </a>
-        <p>Sensors for bacterial incubation and water quality monitoring.</p>
+        <p>We provide sensors for monitoring bacterial and algae cultures and tracking changes in water quality.</p>
       </div>
+      <nav aria-label="Footer navigation">
+        <h2>Explore</h2>
+        <a href="index.html#sensors">Our Products</a>
+        <a href="index.html?view=about">About</a>
+        <a href="index.html?view=contact">Contact</a>
+      </nav>
       <div>
         <h2>Contact</h2>
         <p>Company email and phone pending.</p>
         <a href="index.html?view=contact">Send an inquiry</a>
       </div>
-      <nav aria-label="Footer navigation">
-        <h2>Explore</h2>
-        <a href="index.html#sensors">Sensors</a>
-        <a href="index.html?view=about">About</a>
-        <a href="index.html?view=contact">Contact</a>
-        <a href="index.html?view=contact&amp;intent=quote">Get a Quote</a>
-      </nav>
+      <p class="footer-copyright">© 2026 Algae Tech Ltd. All rights reserved.</p>
     </div>
   </footer>
 </body>
